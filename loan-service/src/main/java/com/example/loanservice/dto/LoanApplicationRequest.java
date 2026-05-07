@@ -3,7 +3,6 @@ package com.example.loanservice.dto;
 import com.example.loanservice.domain.EmploymentType;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
-import org.jetbrains.annotations.NotNull;
 
 import java.math.BigDecimal;
 
