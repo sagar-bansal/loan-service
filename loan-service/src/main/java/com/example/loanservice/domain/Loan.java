@@ -7,5 +7,28 @@ public class Loan {
     private int tenureMonths;
     private String purpose;
 
-    // getters & setters
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+
+    public int getTenureMonths() {
+        return tenureMonths;
+    }
+
+    public void setTenureMonths(int tenureMonths) {
+        this.tenureMonths = tenureMonths;
+    }
+
+    public String getPurpose() {
+        return purpose;
+    }
+
+    public void setPurpose(String purpose) {
+        this.purpose = purpose;
+    }
+// getters & setters
 }

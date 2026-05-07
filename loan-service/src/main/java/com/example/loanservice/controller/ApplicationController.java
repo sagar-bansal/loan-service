@@ -1,16 +1,22 @@
 package com.example.loanservice.controller;
 
 import com.example.loanservice.dto.LoanApplicationRequest;
+import com.example.loanservice.service.ApplicationService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Map;
-import java.util.UUID;
-
 @RestController
 @RequestMapping("/applications")
 public class ApplicationController {
+
+    private final ApplicationService applicationService;
+
+    public ApplicationController(
+            ApplicationService applicationService
+    ) {
+        this.applicationService = applicationService;
+    }
 
     @PostMapping
     public ResponseEntity<?> createApplication(
@@ -18,10 +24,7 @@ public class ApplicationController {
     ) {
 
         return ResponseEntity.ok(
-                Map.of(
-                        "applicationId", UUID.randomUUID(),
-                        "status", "RECEIVED"
-                )
+                applicationService.processApplication(request)
         );
     }
 }

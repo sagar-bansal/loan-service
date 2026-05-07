@@ -3,9 +3,11 @@ package com.example.loanservice.dto;
 import com.example.loanservice.domain.EmploymentType;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
+import lombok.Data;
 
 import java.math.BigDecimal;
 
+@Data
 public class LoanApplicationRequest {
 
     @Valid
@@ -16,8 +18,7 @@ public class LoanApplicationRequest {
     @NotNull
     private LoanDTO loan;
 
-    // getters & setters
-
+    @Data
     public static class ApplicantDTO {
 
         @NotBlank
@@ -37,10 +38,9 @@ public class LoanApplicationRequest {
         @Min(300)
         @Max(900)
         private int creditScore;
-
-        // getters & setters
     }
 
+    @Data
     public static class LoanDTO {
 
         @NotNull
@@ -54,7 +54,5 @@ public class LoanApplicationRequest {
 
         @NotBlank
         private String purpose;
-
-        // getters & setters
     }
 }
